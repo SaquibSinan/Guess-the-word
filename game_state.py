@@ -1,4 +1,5 @@
 class GameState:
+    
     def __init__(self, word_data, level):
         self.word = word_data["word"].lower()
         self.length = int(word_data["Length"])
