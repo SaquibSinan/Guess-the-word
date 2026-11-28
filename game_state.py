@@ -9,6 +9,12 @@ class GameState:
         self.incorrect_attempts = 0
         self.total_attempts = 0
 
+        # Valid words the player has already tried (repeats are not counted)
+        self.guessed_words = set()
+
+        # Letters tried so far that do not appear in the secret word at all
+        self.eliminated_letters = set()
+
         self.hints_used = 0
         self.max_hints = self.get_max_hints()
 
