@@ -7,6 +7,7 @@ class OfflineScoring:
         if game_state.forfeited:
             return self.forfeit_points()
         return 0
+        
     def win_points(self,hints_used):
         base_point=self.level*100
         penalty=hints_used*0.15
