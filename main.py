@@ -30,7 +30,6 @@ class GuessRequest(BaseModel):
 class SessionRequest(BaseModel):
     session_id: str
 
-
 def get_session(session_id):
 
     if session_id not in sessions:
@@ -122,11 +121,10 @@ def make_guess(request: GuessRequest):
 
     game_state = game_engine.state
 
-    if result["status"] in ("invalid", "repeated"):
+    if result["status"] == "invalid":
 
         return {
-            "status": result["status"],
-            "message": result["message"],
+            "status": "invalid",
             "total_attempts": game_state.total_attempts,
             "clue_available": game_state.clue_available(),
             "forfeit_available": game_state.can_forfeit(),
@@ -143,9 +141,6 @@ def make_guess(request: GuessRequest):
         "not_present_letters": result.get(
             "not_present_letters",
             []
-        ),
-        "eliminated_letters": sorted(
-            game_state.eliminated_letters
         ),
         "revealed": get_word_display(game_state),
         "total_attempts": game_state.total_attempts,
