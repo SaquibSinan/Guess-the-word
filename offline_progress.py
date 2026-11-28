@@ -7,7 +7,7 @@ class OfflineProgress:
         self.points += points
         self.update_level()
 
-    def update_level(self):
+     def update_level(self):
         if self.points>=5500 and self.level<7:
             self.level=7
         elif self.points>=4200 and self.level<6 :
