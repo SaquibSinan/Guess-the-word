@@ -65,6 +65,7 @@ def get_progress():
     }
 
 
+
 @app.post("/api/start-game")
 def start_game(request: StartGameRequest):
 
