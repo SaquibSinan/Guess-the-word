@@ -1,6 +1,5 @@
 import random
 
-
 class GameEngine:
 
     def __init__(self, game_state, validator):
