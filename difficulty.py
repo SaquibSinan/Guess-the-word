@@ -3,13 +3,13 @@ Level={
         "name": "Easy",
         "min_frequency": 6.00,
         "max_frequency": 7.73
-    },
+       },
 
     2: {
         "name": "Normal",
         "min_frequency": 4.50,
         "max_frequency": 5.99
-    },
+       },
 
     3: {
         "name": "Intermediate",
