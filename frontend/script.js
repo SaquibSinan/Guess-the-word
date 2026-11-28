@@ -293,15 +293,14 @@ async function makeGuess() {
         currentGame.clueAvailable = data.clue_available;
         currentGame.forfeitAvailable = data.forfeit_available;
         
-        if (data.status === "invalid") {
-            
-            clearGuessResult();
+        if (data.status === "invalid" || data.status === "repeated") {
+
             updateGameActions();
 
             showMessage(
-                "Invalid word or outside of the game's word list."
+                data.message || "Invalid word or outside of the game's word list."
             );
-            
+
             return;
 
         }
@@ -376,7 +375,7 @@ function displayGuessResult(data) {
 
     notPresent.textContent =
         "Not Present: " +
-        formatLetters(data.not_present_letters);
+        formatLetters(data.eliminated_letters);
 
 }
 
@@ -389,7 +388,9 @@ function formatLetters(letters) {
 
     }
 
-    return letters.join(", ");
+    return letters.map(function (letter) {
+        return letter.toUpperCase();
+    }).join(", ");
 
 }
 
