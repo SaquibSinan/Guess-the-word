@@ -1,72 +1,88 @@
 import random
+from collections import Counter
+
 
 class GameEngine:
 
     def __init__(self, game_state, validator):
         self.state = game_state
         self.validator = validator
-        self.remaining_letters = list(game_state.word)
 
     def make_guess(self, guess):
         guess = guess.strip().lower()
+        state = self.state
 
-        if not self.validator.is_valid(guess, self.state.length):
+        if not self.validator.is_valid(guess, state.length):
 
-            self.state.total_attempts += 1
-            self.state.incorrect_attempts += 1
+            state.total_attempts += 1
+            state.incorrect_attempts += 1
+            state.total_incorrect_attempts += 1
 
             return {
                 "status": "invalid",
                 "message": "Invalid word or outside of the game's word list."
             }
 
-        self.state.total_attempts += 1
+        state.total_attempts += 1
 
-        if guess == self.state.word:
-            self.state.reveal_all()
-            self.state.won = True
+        if guess == state.word:
+            state.reveal_all()
+            state.won = True
 
             return {
                 "status": "won",
                 "wrong_positioned_letters": [],
                 "not_present_letters": [],
-                "Total Attempts":self.state.total_attempts
+                "Total Attempts": state.total_attempts
             }
+
+        for i in range(state.length):
+            if guess[i] == state.word[i]:
+                state.revealed[i] = True
+
+        hidden = Counter(
+            state.word[i]
+            for i in range(state.length)
+            if not state.revealed[i]
+        )
 
         wrong_positioned_letters = set()
         not_present_letters = set()
 
+        for i in range(state.length):
+            letter = guess[i]
 
-        for i in range(self.state.length):
-            if guess[i] == self.state.word[i]:
-                self.state.revealed[i] = True
-                self.remaining_letters[i] = None
-
-        for i in range(self.state.length):
-            if guess [i]==self.state.word[i]:
+            if letter == state.word[i]:
                 continue
 
-            if guess[i] in self.remaining_letters:
-                wrong_positioned_letters.add(guess[i])
-
+            if hidden[letter] > 0:
+                hidden[letter] -= 1
+                wrong_positioned_letters.add(letter)
             else:
-                not_present_letters.add(guess[i])
-        
-        self.state.incorrect_attempts += 1
+                not_present_letters.add(letter)
 
-        if all(self.state.revealed):
-            self.state.won = True
+        not_present_letters -= wrong_positioned_letters
+
+        state.eliminated_letters |= {
+            letter for letter in guess if letter not in state.word
+        }
+
+        state.incorrect_attempts += 1
+        state.total_incorrect_attempts += 1
+
+        if all(state.revealed):
+            state.won = True
             return {
-                    "status": "revealed",
-                    "wrong_positioned_letters": list(wrong_positioned_letters),
-                    "not_present_letters": list(not_present_letters),
-                    "message": "You revealed the word by wrong guesses."
+                "status": "revealed",
+                "wrong_positioned_letters": sorted(wrong_positioned_letters),
+                "not_present_letters": sorted(not_present_letters),
+                "message": "You revealed the word by wrong guesses."
             }
 
         return {
             "status": "wrong",
-            "wrong_positioned_letters": list(wrong_positioned_letters),
-            "not_present_letters": list(not_present_letters)
+            "wrong_positioned_letters": sorted(wrong_positioned_letters),
+            "not_present_letters": sorted(not_present_letters)
         }
 
     def clue_available(self):
@@ -96,10 +112,10 @@ class GameEngine:
 
         self.state.use_hint()
         self.state.revealed[position] = True
-        self.remaining_letters[position]=None
+
         if all(self.state.revealed):
-            self.state.won=True
-            return{
+            self.state.won = True
+            return {
                 "status": "won"
             }
 
@@ -110,9 +126,10 @@ class GameEngine:
     def forfeit(self):
         if not self.state.can_forfeit():
             return {
-            "status": "unavailable",
-            "message": "Forfeit is not available yet."
+                "status": "unavailable",
+                "message": "Forfeit is not available."
             }
+
         self.state.reveal_all()
         self.state.forfeited = True
 
