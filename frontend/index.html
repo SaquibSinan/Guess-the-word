@@ -92,7 +92,7 @@
                     <li>A letter is revealed when both the letter and its position are correct.</li>
                     <li>After an unsuccessful guess, the game shows wrong-position and not-present letters.</li>
                     <li>You can use a limited number of clues, depending on your level.</li>
-                    <li>After using all your clues, you may choose to forfeit the game.</li>
+                    <li>You may forfeit the game at any time.</li>
                     <li>Your points depend on the final result of the game.</li>
                 </ul>
 
@@ -120,10 +120,7 @@
                     not reported as wrong-position or not-present letters.
                 </p>
                 <p>
-                    After an unsuccessful valid guess, the game displays
-                    wrong-position letters and letters that are not present
-                    in the remaining unrevealed word. Repeated letters in
-                    these result lists are shown only once.
+                    After an unsuccessful valid guess, the game displays the wrong-position letters from that guess. The Not Present list is cumulative: it keeps every letter you have tried that is not in the word, across all your guesses. Each letter is shown only once, and a repeated letter in your guess is matched against the secret word only as many times as it appears there.
                 </p>
                 <p>
                     Invalid guesses do not reveal letters, but they count
@@ -166,16 +163,14 @@
 
                 <h4>3. Forfeiting</h4>
                 <p>
-                    Once all clues for the current level have been used, you
-                    can choose to forfeit. Forfeiting ends the game, reveals
+                    You can forfeit at any time during a game. Forfeiting ends the game, reveals
                     the word, and deducts points based on your level.
                 </p>
 
                 <h4>4. Points</h4>
                 <p>
                     <strong>Correctly guessing the word:</strong> You earn
-                    points based on your level, reduced by 15% of the base
-                    points for each clue used.
+                    points based on your level, reduced by 15% of the base points for each clue used. In addition, every 10 incorrect attempts deduct 10 points multiplied by your level (10 at Level 1, 20 at Level 2, 30 at Level 3 and so on). Your winning points never go below 0.
                 </p>
                 <p>
                     <strong>Revealing the whole word through wrong guesses:</strong>
@@ -189,7 +184,8 @@
                 <div class="rules-formula">
                     <p><strong>Winning points</strong></p>
                     <p>Base points = Level × 100</p>
-                    <p>Final points = Base points × (1 − 0.15 × clues used)</p>
+                    <p>Final points = Base points × (1 − 0.15 × clues used) − Incorrect-attempts penalty</p>
+                    <p>Incorrect-attempts penalty = Level × 10 × (incorrect attempts ÷ 10, rounded down)</p>
                     <p><strong>Forfeit penalty</strong> = Level × 25 points</p>
                 </div>
                 
@@ -290,7 +286,7 @@
                     <li>A letter is revealed when both the letter and its position are correct.</li>
                     <li>After an unsuccessful guess, the game shows wrong-position and not-present letters.</li>
                     <li>You can use a limited number of clues, depending on your level.</li>
-                    <li>After using all your clues, you may choose to forfeit the game.</li>
+                    <li>You may forfeit the game at any time.</li>
                     <li>Your points depend on the final result of the game.</li>
                 </ul>
                 
@@ -318,10 +314,7 @@
                     not reported as wrong-position or not-present letters.
                 </p>
                 <p>
-                    After an unsuccessful valid guess, the game displays
-                    wrong-position letters and letters that are not present
-                    in the remaining unrevealed word. Repeated letters in
-                    these result lists are shown only once.
+                    After an unsuccessful valid guess, the game displays the wrong-position letters from that guess. The Not Present list is cumulative: it keeps every letter you have tried that is not in the word, across all your guesses. Each letter is shown only once, and a repeated letter in your guess is matched against the secret word only as many times as it appears there.
                 </p>
                 <p>
                     Invalid guesses do not reveal letters, but they count
@@ -364,16 +357,14 @@
 
                 <h4>3. Forfeiting</h4>
                 <p>
-                    Once all clues for the current level have been used, you
-                    can choose to forfeit. Forfeiting ends the game, reveals
+                    You can forfeit at any time during a game. Forfeiting ends the game, reveals
                     the word, and deducts points based on your level.
                 </p>
                 
                 <h4>4. Points</h4>
                 <p>
                     <strong>Correctly guessing the word:</strong> You earn
-                    points based on your level, reduced by 15% of the base
-                    points for each clue used.
+                    points based on your level, reduced by 15% of the base points for each clue used. In addition, every 10 incorrect attempts deduct 10 points multiplied by your level (10 at Level 1, 20 at Level 2, 30 at Level 3 and so on). Your winning points never go below 0.
                 </p>
                 <p>
                     <strong>Revealing the whole word through wrong guesses:</strong>
@@ -387,7 +378,8 @@
                 <div class="rules-formula">
                     <p><strong>Winning points</strong></p>
                     <p>Base points = Level × 100</p>
-                    <p>Final points = Base points × (1 − 0.15 × clues used)</p>
+                    <p>Final points = Base points × (1 − 0.15 × clues used) − Incorrect-attempts penalty</p>
+                    <p>Incorrect-attempts penalty = Level × 10 × (incorrect attempts ÷ 10, rounded down)</p>
                     <p><strong>Forfeit penalty</strong> = Level × 25 points</p>
                 </div>
 
