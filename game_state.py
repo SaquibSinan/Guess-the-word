@@ -1,5 +1,4 @@
 class GameState:
-    
     def __init__(self, word_data, level):
         self.word = word_data["word"].lower()
         self.length = int(word_data["Length"])
@@ -8,7 +7,12 @@ class GameState:
         self.revealed = [False] * self.length
 
         self.incorrect_attempts = 0
+
+        self.total_incorrect_attempts = 0
+
         self.total_attempts = 0
+
+        self.eliminated_letters = set()
 
         self.hints_used = 0
         self.max_hints = self.get_max_hints()
@@ -47,7 +51,7 @@ class GameState:
         return True
 
     def can_forfeit(self):
-        return self.hints_used >= self.max_hints
+        return not self.won and not self.forfeited
 
     def reveal_all(self):
         self.revealed = [True] * self.length
