@@ -65,7 +65,6 @@ def get_progress():
     }
 
 
-
 @app.post("/api/start-game")
 def start_game(request: StartGameRequest):
 
@@ -142,6 +141,9 @@ def make_guess(request: GuessRequest):
         "not_present_letters": result.get(
             "not_present_letters",
             []
+        ),
+        "eliminated_letters": sorted(
+            game_state.eliminated_letters
         ),
         "revealed": get_word_display(game_state),
         "total_attempts": game_state.total_attempts,
