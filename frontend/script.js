@@ -295,7 +295,7 @@ async function makeGuess() {
         
         if (data.status === "invalid") {
             
-            clearGuessResult();
+            
             updateGameActions();
 
             showMessage(
@@ -376,7 +376,7 @@ function displayGuessResult(data) {
 
     notPresent.textContent =
         "Not Present: " +
-        formatLetters(data.not_present_letters);
+        formatLetters(data.eliminated_letters);
 
 }
 
@@ -389,7 +389,9 @@ function formatLetters(letters) {
 
     }
 
-    return letters.join(", ");
+    return letters.map(function (letter) {
+        return letter.toUpperCase();
+    }).join(", ");
 
 }
 
